@@ -1,0 +1,120 @@
+<!-- Topbar (fixed) -->
+<header class="topbar fixed-top">
+<div class="topbar-left">
+<div class="logo">LOGO</div>
+</div>
+<div class="topbar-center">
+<div class="search">
+<input
+
+        placeholder="Search events..."
+
+        (input)="onSearchChange($any($event.target).value)"
+
+        aria-label="Search events"
+
+      />
+</div>
+</div>
+<div class="topbar-right">
+<button class="calendar-btn" (click)="goCalendar()">Calendar view</button>
+<div class="avatar">U</div>
+</div>
+</header>
+<!-- Main dashboard layout -->
+<div class="dashboard-wrap">
+<!-- Sidebar (filters) -->
+<aside class="sidebar-filters">
+<div class="sidebar-inner">
+<div class="sidebar-title">
+<h3>Filters</h3>
+</div>
+<div class="filter-block">
+<label class="lbl">Dates</label>
+<input type="date" [(ngModel)]="fromDate" (change)="applyFilters()" />
+<input type="date" [(ngModel)]="toDate" (change)="applyFilters()" />
+</div>
+<div class="filter-block">
+<label class="lbl" (click)="showPriceRange = !showPriceRange">
+
+          Price
+<span class="small-note">({{ priceRange.min }} - {{ priceRange.max }})</span>
+</label>
+<div *ngIf="showPriceRange" class="price-range">
+<div class="range-row">
+<input type="number" [(ngModel)]="minPrice" (input)="applyFilters()" placeholder="Min" />
+<input type="number" [(ngModel)]="maxPrice" (input)="applyFilters()" placeholder="Max" />
+</div>
+</div>
+</div>
+<div class="filter-block">
+<label class="lbl">Rating</label>
+<select [(ngModel)]="rating" (change)="applyFilters()">
+<option [ngValue]="null">Any</option>
+<option [ngValue]="1">1+</option>
+<option [ngValue]="2">2+</option>
+<option [ngValue]="3">3+</option>
+<option [ngValue]="4">4+</option>
+</select>
+</div>
+<div class="filter-block">
+<label class="lbl">Type</label>
+<div class="types">
+<button
+
+            type="button"
+
+            *ngFor="let t of getEventTypeKeys()"
+
+            [class.active]="selectedTypes.has(t)"
+
+            (click)="toggleType(t)"
+>
+<span class="dot" [style.background]="eventTypeColors[t]"></span>
+
+            {{ t | titlecase }}
+</button>
+</div>
+</div>
+<div class="filter-block actions-block">
+<button class="primary" (click)="goToBookingHistory()">Booking history</button>
+</div>
+</div>
+</aside>
+<!-- Main events area -->
+<main class="main-content">
+<div class="content-inner">
+<section class="events-header">
+<h2>Events</h2>
+<p class="muted">Browse upcoming events & book your tickets</p>
+</section>
+<section class="cards-wrap" *ngIf="(events$ | async) as events">
+<div *ngIf="events.length === 0" class="no-results">No events found.</div>
+<div class="cards">
+<article class="card" *ngFor="let e of events">
+<div class="image" (click)="openEvent(e)">
+<img [src]="e.imageUrl || 'https://picsum.photos/600/300?random=' + e.id" alt="{{ e.title }}" />
+<div class="date-chip">{{ e.date | date: 'EEE, d MMM' }}</div>
+</div>
+<div class="card-body">
+<div class="card-top">
+<h4 (click)="openEvent(e)">{{ e.title }}</h4>
+<p class="meta">
+<span class="price">₹{{ e.price }}</span>
+<span class="rating">⭐ {{ e.rating || '-' }}</span>
+<span class="type" [style.background]="eventTypeColors[e.type] || '#ccc'">{{ e.type }}</span>
+</p>
+</div>
+<p class="desc" *ngIf="e.description">{{ e.description }}</p>
+<div class="actions">
+<button class="primary full" (click)="onBookNow(e.id)">Book</button>
+<button class="ghost" (click)="openEvent(e)">Details</button>
+</div>
+</div>
+</article>
+</div>
+</section>
+</div>
+</main>
+</div>
+ 

@@ -1,0 +1,10 @@
+<div class="admin-shell" [class.sidebar-closed]="!sidebarOpen">
+<app-header (toggleSidebar)="toggleSidebar()"></app-header>
+<div class="main">
+<app-admin-login (filterChanged)="onFilterChange($event)"></app-admin-login>
+<section class="content-area">
+<router-outlet></router-outlet>
+</section>
+</div>
+</div>
+ 

@@ -1,0 +1,40 @@
+<h3>Calendar / Event Types</h3>
+<!-- 🔸 Filter Dropdown -->
+<div class="filter-bar">
+<label>Filter by Type: </label>
+<select (change)="filterEventsByType($event)">
+<option value="all">All</option>
+<option *ngFor="let k of getColorKeys()" [value]="k">
+
+      {{ k | titlecase }}
+</option>
+</select>
+</div>
+<!-- 🔸 Legend -->
+<p>Legend:</p>
+<div class="legend">
+<span *ngFor="let k of getColorKeys()" class="legend-item">
+<span class="dot" [style.background]="colorMap?.[k] || '#ccc'"></span>
+
+    {{ k | titlecase }}
+</span>
+</div>
+<!-- 🔸 Event List -->
+<div class="list">
+<div *ngIf="filteredEvents?.length === 0" class="empty">
+
+    No events found for this type.
+</div>
+<!-- ✅ Events sorted by date using sortBy pipe -->
+<div *ngFor="let g of filteredEvents | sortBy:'date'" 
+
+       class="event-row" 
+
+       [style.borderLeft]="'6px solid ' + getColor(g?.type)">
+<div class="left">{{ g?.date | date:'EEE, d MMM' }}</div>
+<div class="right">
+<strong>{{ g?.title }}</strong> ({{ g?.type | titlecase }}) • ₹{{ g?.price }}
+</div>
+</div>
+</div>
+ 

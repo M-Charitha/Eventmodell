@@ -1,0 +1,32 @@
+<aside class="sidebar">
+<nav class="nav">
+<a routerLink="/admin/events" routerLinkActive="active">Events</a>
+<a routerLink="/admin/events/new">Create Event</a>
+<a routerLink="/admin/analytics">Analytics</a>
+</nav>
+<section class="filters">
+<h4>Filters</h4>
+<label>Search
+<input [(ngModel)]="filters.q" placeholder="title or location"/>
+</label>
+<label>Status
+<select [(ngModel)]="filters.status">
+<option value="">Any</option>
+<option value="published">Published</option>
+<option value="draft">Draft</option>
+<option value="cancelled">Cancelled</option>
+</select>
+</label>
+<label>From
+<input type="date" [(ngModel)]="filters.from" />
+</label>
+<label>To
+<input type="date" [(ngModel)]="filters.to" />
+</label>
+<div class="filter-actions">
+<button class="btn" (click)="apply()">Apply</button>
+<button class="btn ghost" (click)="clear()">Clear</button>
+</div>
+</section>
+</aside>
+ 

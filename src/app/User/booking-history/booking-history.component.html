@@ -1,0 +1,9 @@
+<!-- src/app/booking-history/booking-history.component.html -->
+<h3>Booking History</h3>
+<div *ngIf="bookings.length === 0">No bookings yet.</div>
+<div *ngFor="let b of bookings" class="booking-row">
+<div>Booking id: {{b.id}}</div>
+<div>Event: {{ b.eventId }}</div>
+<div>Status: {{ b.status }}</div>
+<div>BookedAt: {{ b.bookedAt | date:'short' }}</div>
+</div>

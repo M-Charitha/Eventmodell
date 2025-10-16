@@ -1,0 +1,11 @@
+<p>event-detail works!</p>
+<!-- src/app/event-detail/event-detail.component.html -->
+<div *ngIf="loading">Loading...</div>
+<div *ngIf="!loading && event" class="detail">
+<img [src]="event.imageUrl" alt="{{event.title}}" class="hero" />
+<h2>{{ event.title }}</h2>
+<p>{{ event.date | date: 'fullDate' }} - ₹{{ event.price }}</p>
+<p>Rating: {{ event.rating }}</p>
+<p>{{ event.description }}</p>
+<button (click)="bookNow()">Book Now</button>
+</div>

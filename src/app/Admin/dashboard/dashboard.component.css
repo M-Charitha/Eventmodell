@@ -1,0 +1,54 @@
+:root{
+
+  --bg: #fbfbfb;
+
+  --bg-contrast: #ffffff;
+
+  --panel: #ffffff;
+
+  --text: #1f2937;
+
+  --muted: #6b7280;
+
+  --border: #e6e9ee;
+
+  --accent: #6b7280;
+
+}
+
+.admin-shell{
+
+  height:100vh;
+
+  display:flex;
+
+  flex-direction:column;
+
+  background:var(--bg);
+
+}
+
+.main{
+
+  display:flex;
+
+  flex:1;
+
+  overflow:hidden;
+
+}
+
+.content-area{
+
+  flex:1;
+
+  padding:18px;
+
+  overflow:auto;
+
+  background: linear-gradient(180deg, var(--bg) 0%, var(--bg-contrast) 100%);
+
+}
+
+.sidebar-closed .sidebar{ display:none; }
+ 
