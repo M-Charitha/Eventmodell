@@ -1,7 +1,8 @@
-
 import { Component, OnInit } from '@angular/core';
+
+import { EventModel } from 'src/models';
+
 import { EventService } from 'src/app/Services/event.service';
-import { Event } from 'src/models';
 
 @Component({
 
@@ -15,9 +16,9 @@ import { Event } from 'src/models';
 
 export class CalendarViewComponent implements OnInit {
 
-  events: Event[] = [];
+  events: EventModel[] = [];
 
-  filteredEvents: Event[] = [];
+  filteredEvents: EventModel[] = [];
 
   selectedType: string = 'all';
 
@@ -43,15 +44,19 @@ export class CalendarViewComponent implements OnInit {
 
   private loadEvents(): void {
 
-    this.es.getEvents().subscribe({
+    this.es.getAllEvents().subscribe({
 
-      next: (arr: Event[]) => {
+      next: (arr: EventModel[]) => {
 
-        if (arr && Array.isArray(arr)) {
+        if (Array.isArray(arr)) {
 
           this.events = arr.sort(
 
-            (a, b) => new Date(a.date).getTime() - new Date(b.date).getTime()
+            (a, b) =>
+
+              new Date(a.startDate).getTime() -
+
+              new Date(b.startDate).getTime()
 
           );
 
@@ -73,21 +78,23 @@ export class CalendarViewComponent implements OnInit {
 
   }
 
-  filterEventsByType(event: any) {
-  const selectedType = event.target.value;
-  // your filtering logic
+  filterEventsByType(event: any): void {
 
-    const select = event.target as HTMLSelectElement;
+    const selectedType = event.target.value;
 
-    const type = select.value;
+    this.selectedType = selectedType;
 
-    this.selectedType = type;
+    this.filteredEvents =
 
-    this.filteredEvents = type === 'all'
+      selectedType === 'all'
 
-      ? [...this.events]
+        ? [...this.events]
 
-      : this.events.filter(e => e.type === type);
+        : this.events.filter(
+
+            (e) => e.category?.toLowerCase() === selectedType.toLowerCase()
+
+          );
 
   }
 

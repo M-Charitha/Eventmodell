@@ -11,13 +11,12 @@ import { UserDashboardComponent } from './User/user-dashboard/user-dashboard.com
 import { EventDetailComponent } from './User/event-detail/event-detail.component';
 import { CalendarViewComponent } from './User/calendar-view/calender-view.component';
 import { BookingHistoryComponent } from './User/booking-history/booking-history.component';
-import { DashboardComponent } from './Admin/dashboard/dashboard.component';
 
-import { AdminSidebarComponent } from './Admin/sidebar/sidebar.component'; 
-import { AdminHeaderComponent } from './Admin/header/header.component';
+
 import { EventListComponent } from './Admin/event-list/event-list.component';
 import { EventFormComponent } from './Admin/event-form/event-form.component';
 import { SortByPipe } from './pipes/sort-by.pipe';
+import { CommonModule } from '@angular/common';
 
 
 @NgModule({
@@ -30,9 +29,8 @@ import { SortByPipe } from './pipes/sort-by.pipe';
     EventDetailComponent,
     CalendarViewComponent,
     BookingHistoryComponent,
-    DashboardComponent,
-    AdminHeaderComponent,
-    AdminSidebarComponent,
+  
+
     EventListComponent,
     EventFormComponent,
     SortByPipe
@@ -41,7 +39,8 @@ import { SortByPipe } from './pipes/sort-by.pipe';
     BrowserModule,
     AppRoutingModule,
     FormsModule,
-    HttpClientModule
+    HttpClientModule,
+    CommonModule
   ],
   providers: [],
   bootstrap: [AppComponent]

@@ -1,11 +1,14 @@
-<p>event-detail works!</p>
-<!-- src/app/event-detail/event-detail.component.html -->
-<div *ngIf="loading">Loading...</div>
-<div *ngIf="!loading && event" class="detail">
-<img [src]="event.imageUrl" alt="{{event.title}}" class="hero" />
+<div class="event-detail-container" *ngIf="!loading && event">
 <h2>{{ event.title }}</h2>
-<p>{{ event.date | date: 'fullDate' }} - ₹{{ event.price }}</p>
-<p>Rating: {{ event.rating }}</p>
-<p>{{ event.description }}</p>
-<button (click)="bookNow()">Book Now</button>
+<img *ngIf="event.imageUrl" [src]="event.imageUrl" alt="{{ event.title }}" />
+<p><strong>Category:</strong> {{ event.category }}</p>
+<p><strong>Venue:</strong> {{ event.venue }}</p>
+<p><strong>Start:</strong> {{ event.startDate | date:'medium' }}</p>
+<p><strong>End:</strong> {{ event.endDate | date:'medium' }}</p>
+<p><strong>Price:</strong> ₹{{ event.price }}</p>
+<p class="desc">{{ event.description }}</p>
+<button (click)="onBookNow()">Book Now</button>
 </div>
+<div *ngIf="loading">Loading event details...</div>
+<div *ngIf="!loading && error">{{ error }}</div>
+ 

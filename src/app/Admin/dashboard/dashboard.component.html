@@ -1,10 +1,31 @@
-<div class="admin-shell" [class.sidebar-closed]="!sidebarOpen">
-<app-header (toggleSidebar)="toggleSidebar()"></app-header>
-<div class="main">
-<app-admin-login (filterChanged)="onFilterChange($event)"></app-admin-login>
-<section class="content-area">
-<router-outlet></router-outlet>
-</section>
-</div>
-</div>
+<h2>Admin Dashboard</h2>
+<button (click)="createEvent()">+ Create Event</button>
+<div *ngIf="loading">Loading events...</div>
+<div *ngIf="error">{{ error }}</div>
+<table *ngIf="!loading && events.length">
+<thead>
+<tr>
+<th>Title</th>
+<th>Category</th>
+<th>Start Date</th>
+<th>End Date</th>
+<th>Price</th>
+<th>Actions</th>
+</tr>
+</thead>
+<tbody>
+<tr *ngFor="let event of events">
+<td>{{ event.title }}</td>
+<td>{{ event.category }}</td>
+<td>{{ event.startDate | date:'shortDate' }}</td>
+<td>{{ event.endDate | date:'shortDate' }}</td>
+<td>₹{{ event.price }}</td>
+<td>
+<button (click)="editEvent(event)">Edit</button>
+<button (click)="deleteEvent(event)">Delete</button>
+</td>
+</tr>
+</tbody>
+</table>
+<div *ngIf="!loading && events.length === 0">No events found.</div>
  

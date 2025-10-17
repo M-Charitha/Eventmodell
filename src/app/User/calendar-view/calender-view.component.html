@@ -1,4 +1,5 @@
-<h3>Calendar / Event Types</h3>
+<div class="calendar-container">
+<h3>📅 Calendar / Event Types</h3>
 <!-- 🔸 Filter Dropdown -->
 <div class="filter-bar">
 <label>Filter by Type: </label>
@@ -6,34 +7,45 @@
 <option value="all">All</option>
 <option *ngFor="let k of getColorKeys()" [value]="k">
 
-      {{ k | titlecase }}
+        {{ k | titlecase }}
 </option>
 </select>
 </div>
 <!-- 🔸 Legend -->
-<p>Legend:</p>
+<p><strong>Legend:</strong></p>
 <div class="legend">
 <span *ngFor="let k of getColorKeys()" class="legend-item">
 <span class="dot" [style.background]="colorMap?.[k] || '#ccc'"></span>
 
-    {{ k | titlecase }}
+      {{ k | titlecase }}
 </span>
 </div>
 <!-- 🔸 Event List -->
 <div class="list">
 <div *ngIf="filteredEvents?.length === 0" class="empty">
 
-    No events found for this type.
+      No events found for this category.
 </div>
-<!-- ✅ Events sorted by date using sortBy pipe -->
-<div *ngFor="let g of filteredEvents | sortBy:'date'" 
+<div
 
-       class="event-row" 
+      *ngFor="let g of filteredEvents | sortBy:'startDate'"
 
-       [style.borderLeft]="'6px solid ' + getColor(g?.type)">
-<div class="left">{{ g?.date | date:'EEE, d MMM' }}</div>
+      class="event-row"
+
+      [style.borderLeft]="'6px solid ' + getColor(g?.category)"
+>
+<div class="left">
+
+        {{ g?.startDate | date:'EEE, d MMM' }}
+</div>
 <div class="right">
-<strong>{{ g?.title }}</strong> ({{ g?.type | titlecase }}) • ₹{{ g?.price }}
+<strong>{{ g?.title }}</strong>
+<br />
+<span class="meta">
+
+          {{ g?.category | titlecase }} • {{ g?.venue }} • ₹{{ g?.price }}
+</span>
+</div>
 </div>
 </div>
 </div>

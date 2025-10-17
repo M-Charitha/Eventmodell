@@ -1,8 +1,13 @@
 import { Component, OnInit } from '@angular/core';
+
 import { EventService } from 'src/app/Services/event.service';
-import { Event } from 'src/models';
+
+import { EventModel } from 'src/models';
+
 import { Router } from '@angular/router';
+
 import { Subject, Observable, of } from 'rxjs';
+
 import { debounceTime } from 'rxjs/operators';
 
 @Component({
@@ -17,13 +22,13 @@ import { debounceTime } from 'rxjs/operators';
 
 export class UserDashboardComponent implements OnInit {
 
-  events$: Observable<Event[]> = of([]);
+  events$: Observable<EventModel[]> = of([]);
 
-  allEvents: Event[] = [];
+  allEvents: EventModel[] = [];
 
   searchTerm$ = new Subject<string>();
 
-  // filters
+  // Filters
 
   q = '';
 
@@ -35,15 +40,17 @@ export class UserDashboardComponent implements OnInit {
 
   maxPrice: number | null = null;
 
-  rating: number | null = null;
+  rating: string = 'all';
 
   selectedTypes: Set<string> = new Set();
 
-  // UI states
+  // UI
 
   showPriceRange = false;
 
   priceRange = { min: 0, max: 5000 };
+
+  // Event type colors
 
   eventTypeColors: Record<string, string> = {
 
@@ -61,15 +68,29 @@ export class UserDashboardComponent implements OnInit {
 
   ngOnInit(): void {
 
-    // load events
+    // ✅ Load events
 
-    this.es.getMockEvents().subscribe(arr => {
+    this.es.getAllEvents().subscribe({
 
-      this.allEvents = arr;
+      next: (arr: EventModel[]) => {
 
-      this.applyFilters();
+        this.allEvents = arr || [];
+
+        this.applyFilters();
+
+      },
+
+      error: (err: any) => {
+
+        console.error('Error loading events:', err);
+
+        this.allEvents = [];
+
+      }
 
     });
+
+    // Debounced search
 
     this.searchTerm$.pipe(debounceTime(300)).subscribe(q => {
 
@@ -81,7 +102,11 @@ export class UserDashboardComponent implements OnInit {
 
   }
 
-  onSearchChange(value: string) { this.searchTerm$.next(value); }
+  onSearchChange(value: string) {
+
+    this.searchTerm$.next(value);
+
+  }
 
   toggleType(type: string) {
 
@@ -101,43 +126,55 @@ export class UserDashboardComponent implements OnInit {
 
       const qLower = this.q.toLowerCase();
 
-      filtered = filtered.filter(e => e.title.toLowerCase().includes(qLower) || (e.description || '').toLowerCase().includes(qLower));
+      filtered = filtered.filter(e =>
+
+        e.title.toLowerCase().includes(qLower) ||
+
+        (e.description || '').toLowerCase().includes(qLower)
+
+      );
 
     }
 
     if (this.fromDate) {
 
-      filtered = filtered.filter(e => new Date(e.date) >= new Date(this.fromDate!));
+      filtered = filtered.filter(e =>
+
+        new Date(e.startDate) >= new Date(this.fromDate!)
+
+      );
 
     }
 
     if (this.toDate) {
 
-      filtered = filtered.filter(e => new Date(e.date) <= new Date(this.toDate!));
+      filtered = filtered.filter(e =>
+
+        new Date(e.endDate || e.startDate) <= new Date(this.toDate!)
+
+      );
 
     }
 
     if (this.minPrice != null) {
 
-      filtered = filtered.filter(e => e.price >= (this.minPrice ?? 0));
+      filtered = filtered.filter(e => (e.price ?? 0) >= this.minPrice!);
 
     }
 
     if (this.maxPrice != null) {
 
-      filtered = filtered.filter(e => e.price <= (this.maxPrice ?? Infinity));
-
-    }
-
-    if (this.rating != null) {
-
-      filtered = filtered.filter(e => (e.rating ?? 0) >= this.rating!);
+      filtered = filtered.filter(e => (e.price ?? 0) <= this.maxPrice!);
 
     }
 
     if (this.selectedTypes.size) {
 
-      filtered = filtered.filter(e => this.selectedTypes.has(e.type));
+      filtered = filtered.filter(e =>
+
+        this.selectedTypes.has((e.category || '').toLowerCase())
+
+      );
 
     }
 
@@ -145,7 +182,7 @@ export class UserDashboardComponent implements OnInit {
 
   }
 
-  openEvent(e: Event) {
+  openEvent(e: EventModel) {
 
     this.router.navigate(['/event', e.id]);
 

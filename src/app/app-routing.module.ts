@@ -8,9 +8,7 @@ import { EventDetailComponent } from './User/event-detail/event-detail.component
 import { EventFormComponent } from './Admin/event-form/event-form.component';
 import { CalendarViewComponent } from './User/calendar-view/calender-view.component';
 import { BookingHistoryComponent } from './User/booking-history/booking-history.component';
-import { DashboardComponent } from './Admin/dashboard/dashboard.component';
-import { AdminHeaderComponent } from './Admin/header/header.component';
-import { AdminSidebarComponent } from './Admin/sidebar/sidebar.component';
+import { AdminDashboardComponent } from './Admin/dashboard/dashboard.component';
 import { EventListComponent } from './Admin/event-list/event-list.component';
 import { authGuard } from './Services/auth.guard';
 import { adminGuard } from './Services/admin.guard';
@@ -25,7 +23,7 @@ import { adminGuard } from './Services/admin.guard';
   { path: 'booking-history', component: BookingHistoryComponent, canActivate: [authGuard] },
 
   { path:'admin-login',component:AdminLoginComponent, canActivate: [adminGuard]},
-  { path: 'admin-dashboard', component: DashboardComponent,canActivate: [adminGuard], children: [
+  { path: 'admin-dashboard', component: AdminDashboardComponent,canActivate: [adminGuard], children: [
      { path: '', redirectTo: 'events', pathMatch: 'full' },
      { path: 'events', component: EventListComponent },
      { path: 'events/new', component: EventFormComponent },
