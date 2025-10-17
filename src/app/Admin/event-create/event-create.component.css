@@ -1,0 +1,190 @@
+.admin-event-create-container {
+
+  max-width: 540px;
+
+  margin: 40px auto;
+
+  background: #fafcff;
+
+  border-radius: 14px;
+
+  box-shadow: 0 4px 24px rgba(0,0,0,0.10);
+
+  padding: 34px 38px;
+
+}
+
+.title-bar {
+
+  text-align: center;
+
+  margin-bottom: 18px;
+
+}
+
+.title-bar h2 {
+
+  margin: 0;
+
+  font-size: 2rem;
+
+  font-weight: 600;
+
+  color: #2C3E50;
+
+}
+
+.event-form-card {
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 16px;
+
+}
+
+.form-row {
+
+  display: flex;
+
+  flex-direction: column;
+
+}
+
+.form-row label {
+
+  font-size: 1.04rem;
+
+  margin-bottom: 6px;
+
+  color: #2c3e50;
+
+  font-weight: 500;
+
+}
+
+.form-row input[type="text"],
+
+.form-row input[type="number"],
+
+.form-row input[type="datetime-local"] {
+
+  padding: 10px 14px;
+
+  font-size: 1rem;
+
+  border: 1px solid #e1e1e7;
+
+  border-radius: 8px;
+
+  background: #f6f8fa;
+
+  outline: none;
+
+  transition: border 0.2s;
+
+}
+
+.form-row input:focus {
+
+  border-color: #3e82fc;
+
+  background: #fff;
+
+}
+
+.form-row input[type="file"] {
+
+  padding: 7px 0;
+
+}
+
+.error-message {
+
+  color: #d9534f;
+
+  text-align: center;
+
+  margin-top: 10px;
+
+}
+
+.success-message {
+
+  color: #28a745;
+
+  text-align: center;
+
+  margin-top: 10px;
+
+}
+
+.form-actions {
+
+  display: flex;
+
+  justify-content: space-between;
+
+  margin-top: 22px;
+
+}
+
+button[type="submit"] {
+
+  background: #2675ec;
+
+  color: #fff;
+
+  border: none;
+
+  border-radius: 8px;
+
+  padding: 12px 32px;
+
+  font-size: 1.05rem;
+
+  cursor: pointer;
+
+  font-weight: 500;
+
+  transition: background 0.2s;
+
+}
+
+button[type="submit"]:hover {
+
+  background: #235fa4;
+
+}
+
+button[type="button"] {
+
+  background: #f6f8fa;
+
+  color: #2C3E50;
+
+  border: 1px solid #e1e1e7;
+
+  border-radius: 8px;
+
+  padding: 12px 32px;
+
+  font-size: 1.05rem;
+
+  cursor: pointer;
+
+  font-weight: 500;
+
+  margin-left: 14px;
+
+  transition: background 0.2s;
+
+}
+
+button[type="button"]:hover {
+
+  background: #e4eaf2;
+
+}
+ 

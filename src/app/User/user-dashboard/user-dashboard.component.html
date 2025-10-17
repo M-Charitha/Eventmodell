@@ -108,7 +108,9 @@
 <p class="desc" *ngIf="e.description">{{ e.description }}</p>
 <div class="actions">
 <button class="primary full" (click)="onBookNow(e.id)">Book</button>
-<button class="ghost" (click)="openEvent(e)">Details</button>
+<!-- <button class="ghost" (click)="openEvent(e)">Details</button> -->
+<button class="ghost" [routerLink]="['/event', e.id]">Details</button>
+ 
 </div>
 </div>
 </article>

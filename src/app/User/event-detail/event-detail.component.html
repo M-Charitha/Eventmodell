@@ -12,3 +12,20 @@
 <div *ngIf="loading">Loading event details...</div>
 <div *ngIf="!loading && error">{{ error }}</div>
  
+
+
+  <!-- <div class="event-detail-container" *ngIf="!loading && event">
+  <h2>{{ event.title }}</h2>
+  <img *ngIf="event.imageUrl" [src]="event.imageUrl" alt="{{ event.title }}" />
+  <p><strong>Category:</strong> {{ event.category }}</p>
+  <p><strong>Venue:</strong> {{ event.venue }}</p>
+  <p><strong>Start:</strong> {{ event.startDate | date:'medium' }}</p>
+  <p><strong>End:</strong> {{ event.endDate | date:'medium' }}</p>
+  <p><strong>Price:</strong> ₹{{ event.price }}</p>
+  <p class="desc">{{ event.description }}</p>
+  <button (click)="onBookNow()">Book Now</button>
+</div>
+ 
+<div *ngIf="loading">Loading event details...</div>
+<div *ngIf="!loading && error">{{ error }}</div>
+  -->

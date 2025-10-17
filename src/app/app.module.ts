@@ -1,6 +1,7 @@
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import { FormsModule } from '@angular/forms';
+import { ReactiveFormsModule } from '@angular/forms';
 import { HttpClientModule } from '@angular/common/http';
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
@@ -11,12 +12,13 @@ import { UserDashboardComponent } from './User/user-dashboard/user-dashboard.com
 import { EventDetailComponent } from './User/event-detail/event-detail.component';
 import { CalendarViewComponent } from './User/calendar-view/calender-view.component';
 import { BookingHistoryComponent } from './User/booking-history/booking-history.component';
-
-
-import { EventListComponent } from './Admin/event-list/event-list.component';
-import { EventFormComponent } from './Admin/event-form/event-form.component';
-import { SortByPipe } from './pipes/sort-by.pipe';
+import { AdminDashboardComponent } from './Admin/Admindashboard/dashboard.component';
 import { CommonModule } from '@angular/common';
+import { SortByPipe } from './pipes/sort-by.pipe';
+import { PastEventsComponent } from './Admin/past-events/past-events.component';
+import { UpcomingEventsComponent } from './Admin/upcoming-events/upcoming-events.component';
+import { EventCreateComponent } from './Admin/event-create/event-create.component';
+
 
 
 @NgModule({
@@ -29,18 +31,19 @@ import { CommonModule } from '@angular/common';
     EventDetailComponent,
     CalendarViewComponent,
     BookingHistoryComponent,
-  
-
-    EventListComponent,
-    EventFormComponent,
-    SortByPipe
+    AdminDashboardComponent,
+    SortByPipe,
+    PastEventsComponent,
+    UpcomingEventsComponent,
+    EventCreateComponent
   ],
   imports: [
     BrowserModule,
     AppRoutingModule,
     FormsModule,
     HttpClientModule,
-    CommonModule
+    CommonModule,
+    ReactiveFormsModule
   ],
   providers: [],
   bootstrap: [AppComponent]

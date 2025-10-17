@@ -24,6 +24,7 @@ export interface User {
 }
 
 export interface EventModel {
+  stockQuantity(arg0: number, stockQuantity: any): number;
   data: any;
   startDate: string; // ISO
   endDate: string;  // ISO

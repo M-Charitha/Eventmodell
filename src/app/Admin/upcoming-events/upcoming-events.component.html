@@ -1,0 +1,27 @@
+<div class="events-wrapper">
+  <h2>Upcoming Events</h2>
+
+  <div *ngIf="loading" class="loading">Loading upcoming events...</div>
+  <div *ngIf="!loading && upcomingEvents.length === 0" class="info">No upcoming events found.</div>
+
+  <table *ngIf="!loading && upcomingEvents.length">
+    <thead>
+      <tr>
+        <th>Title</th>
+        <th>Start Date</th>
+        <th>End Date</th>
+        <th>Category</th>
+        <th>Price</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let event of upcomingEvents">
+        <td>{{ event.title }}</td>
+        <td>{{ event.startDate | date:'shortDate' }}</td>
+        <td>{{ event.endDate | date:'shortDate' }}</td>
+        <td>{{ event.category }}</td>
+        <td>₹{{ event.price }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
