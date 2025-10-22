@@ -1,10 +1,10 @@
-
-// src/app/event-detail/event-detail.component.ts
-
 import { Component, OnInit } from '@angular/core';
+
 import { ActivatedRoute, Router } from '@angular/router';
+
 import { EventService } from 'src/app/Services/event.service';
-import { Event } from 'src/models';
+
+import { EventModel } from 'src/models';
 
 @Component({
 
@@ -18,51 +18,121 @@ import { Event } from 'src/models';
 
 export class EventDetailComponent implements OnInit {
 
-  event?: Event;
+  event?: EventModel;
 
   loading = true;
 
-  constructor(private route: ActivatedRoute, private es: EventService, private router: Router) {}
+  error = '';
+
+  constructor(
+
+    private route: ActivatedRoute,
+
+    private router: Router,
+
+    private eventService: EventService
+
+  ) {}
 
   ngOnInit(): void {
 
-    const id = this.route.snapshot.paramMap.get('id')!;
+    const idParam = this.route.snapshot.paramMap.get('id');
 
-    this.es.getEventById(id).subscribe(e => {
+    const eventId = idParam ? idParam.toString() : null;
 
-      this.event = e;
+    if (!eventId) {
+
+      this.error = 'Invalid event ID.';
 
       this.loading = false;
 
-    }, () => {
+      return;
 
-      // fallback to mock if there's a problem
+    }
 
-      this.es.getMockEvents().subscribe(arr => {
+    this.eventService.getEventById(eventId).subscribe({
 
-        this.event = arr.find(x => x.id === id);
+      next: (res) => {
+
+        this.event = (res as any)?.data ? (res as any).data : res;
 
         this.loading = false;
 
-      });
+      },
+
+      error: (err) => {
+
+        console.error('Error fetching event:', err);
+
+        this.error = 'Unable to load event details.';
+
+        this.loading = false;
+
+      }
 
     });
 
   }
 
-  bookNow() {
+  onBookNow(): void {
 
     if (!this.event) return;
 
-    // open booking flow or call service; then navigate to booking history or confirmation
-
-    this.es.bookEvent(this.event.id, { seats: 1 }).subscribe(() => {
-
-      this.router.navigate(['/booking-history']);
-
-    });
+    this.router.navigate(['/book', this.event.id]);
 
   }
 
 }
+ 
+
+// import { Component, OnInit } from '@angular/core';
+// import { ActivatedRoute, Router } from '@angular/router';
+// import { EventService } from 'src/app/Services/event.service';
+// import { EventModel } from 'src/models';
+ 
+// @Component({
+//   selector: 'app-event-detail',
+//   templateUrl: './event-detail.component.html',
+//   styleUrls: ['./event-detail.component.css'],
+// })
+// export class EventDetailComponent implements OnInit {
+//   event?: EventModel;
+//   loading = true;
+//   error = '';
+ 
+//   constructor(
+//     private route: ActivatedRoute,
+//     public router: Router,
+//     private eventService: EventService
+//   ) {}
+ 
+//   ngOnInit(): void {
+//     // ✅ Get event ID from route as STRING
+//     const eventId = this.route.snapshot.paramMap.get('id');
+ 
+//     if (!eventId) {
+//       this.error = 'Invalid event ID.';
+//       this.loading = false;
+//       return;
+//     }
+ 
+//     // ✅ Pass eventId as string directly
+//     this.eventService.getEventById(eventId).subscribe({
+//       next: (res) => {
+//         this.event = (res as any)?.data ? (res as any).data : res;
+//         this.loading = false;
+//       },
+//       error: (err) => {
+//         console.error('Error fetching event:', err);
+//         this.error = 'Unable to load event details.';
+//         this.loading = false;
+//       },
+//     });
+//   }
+ 
+//   onBookNow(): void {
+//     if (!this.event) return;
+//     this.router.navigate(['/book', this.event.id]);
+//   }
+// }
  

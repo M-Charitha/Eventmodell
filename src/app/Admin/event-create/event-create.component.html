@@ -1,0 +1,54 @@
+<div class="admin-event-create-container">
+<div class="title-bar">
+<h2>Create New Event</h2>
+</div>
+<form [formGroup]="eventForm" (ngSubmit)="submit()" class="event-form-card">
+<div class="form-row">
+<label>Title</label>
+<input type="text" formControlName="title" placeholder="Enter event title" />
+</div>
+<div class="form-row">
+<label>Description</label>
+<input type="text" formControlName="description" placeholder="Event description" />
+</div>
+<div class="form-row">
+<label>Start Date</label>
+<input type="datetime-local" formControlName="startDate" />
+</div>
+<div class="form-row">
+<label>End Date</label>
+<input type="datetime-local" formControlName="endDate" />
+</div>
+<div class="form-row">
+<label>Price</label>
+<input type="number" formControlName="price" min="0" step="0.01" />
+</div>
+<div class="form-row">
+<label>Venue</label>
+<input type="text" formControlName="venue" placeholder="City / Address" />
+</div>
+<div class="form-row">
+<label>Category</label>
+<input type="text" formControlName="category" placeholder="Category" />
+</div>
+<div class="form-row">
+<label>Organizer Name</label>
+<input type="text" formControlName="organizerName" placeholder="Organizer" />
+</div>
+<div class="form-row">
+<label>Capacity</label>
+<input type="number" formControlName="capacity" min="1" />
+</div>
+<div class="form-row">
+<label>Image</label>
+<input type="file" (change)="onFileChange($event)" accept="image/*" />
+</div>
+<div *ngIf="error" class="error-message">{{ error }}</div>
+<div *ngIf="success" class="success-message">{{ success }}</div>
+<div class="form-actions">
+<button type="submit" [disabled]="loading">Create Event</button>
+<button type="button" (click)="router.navigate(['/admin-dashboard'])">Cancel</button>
+</div>
+</form>
+</div>
+ 

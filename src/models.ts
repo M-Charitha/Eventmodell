@@ -1,28 +1,13 @@
-// Event model
-
-export interface Event {
-  
-  
-  id: string;
-  title: string;
-  description: string;
-  date: string;      // ISO date string
-  day: string;       // e.g., "Monday"
-  price: number;
-  rating: number;
-  type: 'conference' | 'workshop' | 'seminar' | 'webinar';
-  imageUrl: string;
-}
 
 // Booking model
 
 export interface Booking {
-
-  id: number;
-  userId: number;
+  id?: number;
   eventId: number;
-  bookingDate: string;
+  eventTitle: string;
+  bookingDate?: string;
   bookedAt:string;
+  totalPrice:string;
   status: 'confirmed' | 'cancelled';
 
 }
@@ -39,32 +24,27 @@ export interface User {
 }
 
 export interface EventModel {
-
-  id?: string | number;
-
-  title: string;
-
-  description?: string;
-
+  stockQuantity(arg0: number, stockQuantity: any): number;
+  data: any;
   startDate: string; // ISO
-
-  endDate?: string;  // ISO
-
-  location?: string;
-
+  endDate: string;  // ISO
+  venue: string;
   capacity?: number;
-
-  price?: number;
-
   status?: 'draft' | 'published' | 'cancelled' | 'completed';
-
   tags?: string[];
-
   createdAt?: string;
-
   updatedAt?: string;
-
   extra?: Record<string, any>;
+  id: string;
+  title: string;
+  description: string;
+  date: string;      // ISO date string
+  day: string;       // e.g., "Monday"
+  price: number;
+  rating: number;
+  type: 'conference' | 'workshop' | 'seminar' | 'webinar';
+  imageUrl: string;
+  category:string;
 
 }
  
